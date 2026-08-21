@@ -1,0 +1,4 @@
+# Host routes + the client boot entry are both owned by this package.
+- insert:
+    - id: self-updater
+      name: dsh-self-updater

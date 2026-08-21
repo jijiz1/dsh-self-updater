@@ -1,0 +1,50 @@
+{
+  "name": "dsh-self-updater",
+  "version": "0.1.0",
+  "description": "One-click, same-origin DSH version checking, updating, and restart UI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jijiz1/dsh-self-updater.git"
+  },
+  "homepage": "https://github.com/jijiz1/dsh-self-updater#readme",
+  "bugs": {
+    "url": "https://github.com/jijiz1/dsh-self-updater/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./core": "./lib/core.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "lib/*.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check lib/client.js && node --check lib/core.js && node --check lib/restart-helper.mjs && node --test"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "updater",
+    "self-update"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
